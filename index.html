@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Roteiro Bruxelas + Bruges V3 | Guilherme</title>
+  <meta name="theme-color" content="#111111" />
+  <style>
+    :root{
+      --bg:#fffaf2;
+      --bg-2:#fffefb;
+      --surface:rgba(255,255,255,.92);
+      --surface-2:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:rgba(17,24,39,.08);
+      --shadow:0 12px 32px rgba(0,0,0,.12);
+
+      --black:#121212;
+      --yellow:#ffd54a;
+      --yellow-2:#fff1b8;
+      --red:#d32f2f;
+      --red-2:#ff7878;
+      --green:#16a34a;
+      --green-2:#dcfce7;
+      --blue:#2563eb;
+      --blue-2:#dbeafe;
+      --purple:#7c3aed;
+      --purple-2:#ede9fe;
+
+      --heroA:rgba(10,10,10,.96);
+      --heroB:rgba(32,32,32,.95);
+
+      --radius:22px;
+      --radius-sm:16px;
+      --max:1180px;
+    }
+
+    html[data-theme="dark"]{
+      --bg:#0e1116;
+      --bg-2:#151922;
+      --surface:rgba(18,24,39,.90);
+      --surface-2:#111827;
+      --text:#f3f4f6;
+      --muted:#9ca3af;
+      --line:rgba(255,255,255,.08);
+      --shadow:0 16px 38px rgba(0,0,0,.30);
+      --heroA:rgba(7,10,17,.96);
+      --heroB:rgba(17,24,39,.96);
+    }
+
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(255,213,74,.18), transparent 20%),
+        radial-gradient(circle at 100% 0%, rgba(211,47,47,.14), transparent 22%),
+        linear-gradient(135deg, #121418 0%, #191c22 16%, #2a2e36 16%, #2a2e36 18%, #ffd54a 18%, #ffd54a 44%, #fff5cf 44%, #fff5cf 49%, #d32f2f 49%, #d32f2f 100%);
+      min-height:100vh;
+      transition:background .2s ease,color .2s ease;
+    }
+
+    .app-bg{
+      min-height:100vh;
+      background:linear-gradient(180deg, color-mix(in srgb, var(--bg) 88%, transparent), color-mix(in srgb, var(--bg-2) 96%, transparent));
+      padding-bottom:110px;
+    }
+
+    .container{
+      width:min(var(--max), calc(100% - 16px));
+      margin:0 auto;
+      padding:14px 0 28px;
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      border-radius:28px;
+      padding:20px;
+      color:white;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255,213,74,.18), transparent 24%),
+        radial-gradient(circle at 90% 20%, rgba(255,255,255,.08), transparent 18%),
+        radial-gradient(circle at 82% 85%, rgba(211,47,47,.18), transparent 20%),
+        linear-gradient(135deg, var(--heroA), var(--heroB));
+      box-shadow:0 18px 40px rgba(0,0,0,.24);
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.2px;
+      background:rgba(255,213,74,.14);
+      border:1px solid rgba(255,213,74,.24);
+      color:var(--yellow);
+    }
+
+    h1{
+      margin:14px 0 10px;
+      font-size:clamp(28px, 6vw, 46px);
+      line-height:1.02;
+      letter-spacing:-.02em;
+    }
+
+    .hero p{
+      margin:0;
+      max-width:900px;
+      color:rgba(255,255,255,.84);
+      line-height:1.6;
+      font-size:14px;
+    }
+
+    .top-actions, .stats-grid, .legend, .food-grid, .info-grid, .transport-grid, .tool-grid{
+      display:grid;
+      gap:12px;
+    }
+
+    .top-actions{
+      grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+      margin-top:18px;
+    }
+
+    .btn{
+      border:none;
+      outline:none;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      justify-content:center;
+      align-items:center;
+      gap:8px;
+      padding:12px 14px;
+      border-radius:14px;
+      font-weight:800;
+      font-size:14px;
+      transition:.18s ease;
+      min-height:46px;
+      color:inherit;
+    }
+
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--yellow);color:#111}
+    .btn-dark{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.10)}
+    .btn-danger{background:var(--red);color:#fff}
+    .btn-soft{background:#fff6cf;color:#634800}
+    .btn-map{background:#111827;color:#fff}
+    .btn-blue{background:var(--blue);color:#fff}
+    .btn-purple{background:var(--purple);color:#fff}
+    .btn-ghost{
+      background:color-mix(in srgb, var(--surface-2) 82%, transparent);
+      color:var(--text);
+      border:1px solid var(--line);
+    }
+
+    .section{
+      margin-top:14px;
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:16px;
+      backdrop-filter:blur(10px);
+      transition:background .2s ease,color .2s ease,border-color .2s ease;
+    }
+
+    .section-header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+
+    .section-header h2{
+      margin:0;
+      font-size:clamp(22px,4.2vw,30px);
+      line-height:1.08;
+      letter-spacing:-.02em;
+    }
+
+    .subtitle{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+      max-width:860px;
+    }
+
+    .stats-grid{
+      grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+      margin-top:16px;
+    }
+
+    .stat{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+      background:linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 96%, transparent), color-mix(in srgb, var(--yellow-2) 20%, var(--surface-2)));
+    }
+
+    .stat-label{
+      color:var(--muted);
+      font-size:12px;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.03em;
+    }
+
+    .stat-value{
+      margin-top:6px;
+      font-weight:900;
+      font-size:28px;
+      line-height:1;
+    }
+
+    .stat-mini{
+      margin-top:6px;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.45;
+    }
+
+    .progress{
+      margin-top:10px;
+      width:100%;
+      height:10px;
+      border-radius:999px;
+      background:color-mix(in srgb, var(--text) 10%, transparent);
+      overflow:hidden;
+    }
+
+    .progress > span{
+      display:block;
+      width:0;
+      height:100%;
+      background:linear-gradient(90deg,var(--green),#22c55e);
+      transition:width .2s ease;
+    }
+
+    .filters{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px;
+    }
+
+    .filter-btn{
+      border:none;
+      background:color-mix(in srgb, var(--surface-2) 95%, transparent);
+      color:var(--text);
+      border-radius:999px;
+      padding:10px 14px;
+      font-size:13px;
+      font-weight:800;
+      cursor:pointer;
+      border:1px solid var(--line);
+    }
+
+    .filter-btn.active{
+      background:#111827;
+      color:#fff;
+    }
+
+    .legend{
+      grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:10px;
+      margin-top:8px;
+    }
+
+    .legend-item{
+      border-radius:14px;
+      padding:10px 12px;
+      background:color-mix(in srgb, var(--yellow-2) 35%, var(--surface-2));
+      border:1px solid var(--line);
+      font-size:12px;
+      font-weight:800;
+      color:var(--text);
+      text-align:center;
+    }
+
+    .cards{
+      display:grid;
+      gap:14px;
+    }
+
+    .day-card{
+      border:1px solid var(--line);
+      border-radius:22px;
+      overflow:hidden;
+      background:var(--surface-2);
+    }
+
+    .day-header{
+      padding:16px;
+      background:linear-gradient(90deg, rgba(255,213,74,.18), rgba(211,47,47,.08));
+      border-bottom:1px solid var(--line);
+      position:relative;
+    }
+
+    .collapse-toggle{
+      position:absolute;
+      top:14px;
+      right:14px;
+      border:none;
+      cursor:pointer;
+      background:rgba(255,255,255,.78);
+      color:#111827;
+      border-radius:12px;
+      padding:9px 12px;
+      font-weight:900;
+      font-size:13px;
+      box-shadow:0 8px 20px rgba(0,0,0,.08);
+    }
+
+    .day-header h3{
+      margin:0;
+      font-size:22px;
+      line-height:1.1;
+      padding-right:86px;
+    }
+
+    .day-chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px;
+    }
+
+    .day-chip{
+      background:rgba(255,255,255,.86);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      font-weight:800;
+      color:#374151;
+    }
+
+    .timeline{
+      padding:12px;
+      display:grid;
+      gap:12px;
+    }
+
+    .activity{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 98%, transparent), color-mix(in srgb, var(--yellow-2) 10%, var(--surface-2)));
+      border-radius:18px;
+      padding:14px;
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:12px;
+      transition:.18s ease;
+    }
+
+    .activity.done{
+      border-color:rgba(22,163,74,.30);
+      background:linear-gradient(180deg, color-mix(in srgb, var(--green-2) 45%, var(--surface-2)), color-mix(in srgb, var(--green-2) 25%, var(--surface-2)));
+    }
+
+    .activity.hidden{display:none}
+
+    .check{
+      margin-top:2px;
+      width:26px;
+      height:26px;
+      border-radius:9px;
+      appearance:none;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      border:2px solid color-mix(in srgb, var(--text) 25%, transparent);
+      background:var(--surface-2);
+      transition:.18s ease;
+    }
+
+    .check::after{
+      content:"✓";
+      font-size:15px;
+      color:transparent;
+      font-weight:900;
+    }
+
+    .check:checked{
+      background:var(--green);
+      border-color:var(--green);
+    }
+
+    .check:checked::after{color:white}
+
+    .time{
+      display:inline-block;
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.05em;
+      color:var(--red);
+      text-transform:uppercase;
+      margin-bottom:6px;
+    }
+
+    .activity h4{
+      margin:0;
+      font-size:18px;
+      line-height:1.2;
+    }
+
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:8px;
+    }
+
+    .meta span{
+      background:color-mix(in srgb, var(--text) 6%, transparent);
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:12px;
+      font-weight:800;
+      color:var(--muted);
+    }
+
+    .desc{
+      margin:8px 0 0;
+      color:color-mix(in srgb, var(--text) 82%, transparent);
+      line-height:1.62;
+      font-size:14px;
+    }
+
+    .activity-actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+
+    .activity-actions a,
+    .activity-actions button{
+      border:none;
+      text-decoration:none;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:12px;
+      font-size:13px;
+      font-weight:800;
+      min-height:42px;
+    }
+
+    .expense-box{
+      margin-top:12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      padding:12px;
+      border-radius:14px;
+      background:color-mix(in srgb, var(--blue-2) 28%, var(--surface-2));
+      border:1px dashed color-mix(in srgb, var(--blue) 20%, transparent);
+    }
+
+    .expense-box label{
+      font-size:12px;
+      font-weight:800;
+      color:var(--muted);
+    }
+
+    .expense-input{
+      width:110px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:10px 12px;
+      font:inherit;
+      font-size:14px;
+      background:var(--surface-2);
+      color:var(--text);
+    }
+
+    .small-note{
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.45;
+    }
+
+    .day-summary{
+      padding:0 12px 14px;
+      display:grid;
+      gap:10px;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    }
+
+    .mini-card{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      background:color-mix(in srgb, var(--yellow-2) 22%, var(--surface-2));
+    }
+
+    .mini-card strong{
+      display:block;
+      margin-bottom:6px;
+      font-size:14px;
+    }
+
+    .mini-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.55;
+    }
+
+    .food-grid,.info-grid,.transport-grid,.tool-grid{
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    }
+
+    .info-card,.food-card,.transport-card,.tool-card{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+      background:linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 98%, transparent), color-mix(in srgb, var(--yellow-2) 10%, var(--surface-2)));
+    }
+
+    .info-card h4,.food-card h4,.transport-card h4,.tool-card h4{
+      margin:0 0 8px;
+      font-size:17px;
+      line-height:1.2;
+    }
+
+    .info-card p,.food-card p,.transport-card p,.tool-card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+    }
+
+    .price{color:var(--green);font-weight:900}
+
+    .notes{
+      width:100%;
+      min-height:140px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      padding:14px;
+      background:var(--surface-2);
+      color:var(--text);
+      font:inherit;
+      resize:vertical;
+    }
+
+    .toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:12px;
+    }
+
+    .sticky-status{
+      position:sticky;
+      bottom:86px;
+      z-index:20;
+      margin-top:14px;
+    }
+
+    .sticky-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      border-radius:20px;
+      padding:12px 14px;
+      background:rgba(17,24,39,.94);
+      color:#fff;
+      box-shadow:0 18px 36px rgba(0,0,0,.22);
+      backdrop-filter:blur(12px);
+    }
+
+    .sticky-title{
+      font-weight:900;
+      font-size:15px;
+    }
+
+    .sticky-sub{
+      font-size:12px;
+      color:rgba(255,255,255,.72);
+      margin-top:2px;
+    }
+
+    .next-card,.rain-card,.count-card{
+      border-radius:18px;
+      padding:14px;
+      color:white;
+      box-shadow:0 12px 28px rgba(0,0,0,.20);
+    }
+
+    .next-card{
+      background:linear-gradient(135deg,#111827,#1f2937);
+    }
+
+    .rain-card{
+      background:linear-gradient(135deg,#1d4ed8,#2563eb);
+    }
+
+    .count-card{
+      background:linear-gradient(135deg,#5b21b6,#7c3aed);
+    }
+
+    .next-card h3,.rain-card h3,.count-card h3{
+      margin:0 0 8px;
+      font-size:19px;
+    }
+
+    .next-card p,.rain-card p,.count-card p{
+      margin:0;
+      color:rgba(255,255,255,.86);
+      line-height:1.6;
+      font-size:14px;
+    }
+
+    .count-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:8px;
+      margin-top:12px;
+    }
+
+    .count-box{
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px;
+      padding:12px 8px;
+      text-align:center;
+    }
+
+    .count-box strong{
+      display:block;
+      font-size:22px;
+      line-height:1;
+      margin-bottom:4px;
+    }
+
+    .count-box span{
+      font-size:11px;
+      font-weight:800;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.78);
+    }
+
+    .bottom-nav{
+      position:fixed;
+      left:0;right:0;bottom:0;
+      z-index:50;
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+      background:linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.68) 24%, rgba(255,255,255,.88));
+      backdrop-filter:blur(10px);
+    }
+
+    html[data-theme="dark"] .bottom-nav{
+      background:linear-gradient(180deg, rgba(0,0,0,0), rgba(10,10,10,.52) 24%, rgba(10,10,10,.80));
+    }
+
+    .bottom-nav-inner{
+      width:min(820px, calc(100% - 4px));
+      margin:0 auto;
+      background:#111827;
+      border-radius:22px;
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:6px;
+      padding:8px;
+      box-shadow:0 16px 32px rgba(0,0,0,.22);
+    }
+
+    .nav-link{
+      color:rgba(255,255,255,.84);
+      text-decoration:none;
+      font-size:11px;
+      font-weight:800;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:4px;
+      padding:8px 4px;
+      border-radius:14px;
+      text-align:center;
+      min-height:58px;
+    }
+
+    .nav-link:hover{background:rgba(255,255,255,.08);color:white}
+
+    .footer-note{
+      margin:22px 0 0;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.7;
+    }
+
+    .hidden-block{display:none}
+
+    @media (max-width:760px){
+      .container{width:calc(100% - 12px)}
+      .hero,.section{padding:14px}
+      .activity{grid-template-columns:1fr}
+      .sticky-status{bottom:94px}
+      .bottom-nav-inner{grid-template-columns:repeat(6,1fr)}
+      .stat-value{font-size:24px}
+      .expense-box{align-items:stretch}
+      .expense-input{width:100%}
+      .count-grid{grid-template-columns:repeat(2,1fr)}
+      .day-header h3{padding-right:0}
+      .collapse-toggle{position:static;margin-top:12px}
+    }
+
+    @media (min-width:761px){
+      .container{padding-top:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app-bg">
+    <div class="container">
+      <header class="hero" id="topo">
+        <span class="chip">🇧🇪 Bruxelas + Bruges • V3 premium • modo viagem real</span>
+        <h1>Roteiro avançado e bonito<br>com plano A, plano B e controle total</h1>
+        <p>
+          Versão premium para celular: modo claro/escuro, cards recolhíveis, checklist salvo,
+          gastos reais, exportação do resumo, contagem regressiva para Bruges e plano B para chuva.
+        </p>
+
+        <div class="top-actions">
+          <a href="#hoje" class="btn btn-primary">Começar por hoje</a>
+          <a href="#contagem" class="btn btn-dark">Contagem Bruges</a>
+          <a href="#transporte" class="btn btn-dark">Transporte</a>
+          <button class="btn btn-dark" onclick="toggleTheme()">🌙/☀️ Tema</button>
+          <button class="btn btn-danger" onclick="resetAll()">Resetar tudo</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-label">Progresso total</div>
+            <div class="stat-value" id="overallPercent">0%</div>
+            <div class="progress"><span id="overallBar"></span></div>
+            <div class="stat-mini"><span id="doneCount">0</span> de <span id="totalCount">0</span> atividades feitas</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Orçamento previsto</div>
+            <div class="stat-value">€<span id="estimatedTotal">0</span></div>
+            <div class="stat-mini">Base média do roteiro</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Gasto real</div>
+            <div class="stat-value">€<span id="actualTotal">0.00</span></div>
+            <div class="stat-mini">Somatório do que tu lançar</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Diferença</div>
+            <div class="stat-value" id="budgetDiff">€0.00</div>
+            <div class="stat-mini" id="budgetDiffText">Ainda sem gastos reais lançados</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Painel rápido</h2>
+            <p class="subtitle">
+              Sexta = Bruxelas centro + Delirium. Sábado = Bruges cedo. Domingo = Bruxelas leve até o ônibus.
+            </p>
+          </div>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Tudo</button>
+          <button class="filter-btn" data-filter="sexta">Sexta</button>
+          <button class="filter-btn" data-filter="sabado">Sábado</button>
+          <button class="filter-btn" data-filter="domingo">Domingo</button>
+          <button class="filter-btn" data-filter="nao-feito">Só não feitos</button>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item">✅ checklist salvo</div>
+          <div class="legend-item">💸 gasto real por atividade</div>
+          <div class="legend-item">📍 Maps em 1 toque</div>
+          <div class="legend-item">🌧️ plano B se chover</div>
+        </div>
+      </section>
+
+      <section class="section" id="contagem">
+        <div class="section-header">
+          <div>
+            <h2>Contagem regressiva para sair a Bruges</h2>
+            <p class="subtitle">Referência configurada para sábado às 08:15. Se esse horário já tiver passado, o contador avisa.</p>
+          </div>
+        </div>
+        <div class="count-card">
+          <h3>⏳ Saída ideal para Bruges</h3>
+          <p id="countText">Calculando...</p>
+          <div class="count-grid">
+            <div class="count-box"><strong id="daysBox">0</strong><span>Dias</span></div>
+            <div class="count-box"><strong id="hoursBox">0</strong><span>Horas</span></div>
+            <div class="count-box"><strong id="minutesBox">0</strong><span>Min</span></div>
+            <div class="count-box"><strong id="secondsBox">0</strong><span>Seg</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Próxima atividade recomendada</h2>
+            <p class="subtitle">A primeira atividade ainda não concluída aparece aqui automaticamente.</p>
+          </div>
+        </div>
+        <div class="next-card" id="nextActivityCard">
+          <h3>Nenhuma atividade carregada</h3>
+          <p>Marca teu checklist e essa área vai te mostrar o próximo passo lógico.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Plano B se chover</h2>
+            <p class="subtitle">Alternativas rápidas caso o clima piore ou vocês queiram reduzir caminhada.</p>
+          </div>
+        </div>
+        <div class="rain-card">
+          <h3>🌧️ Ajuste inteligente sem perder a viagem</h3>
+          <p>
+            Em Bruxelas: prioriza Galeries Royales, bares clássicos, waffle/café e museu no bloco central.
+            Em Bruges: mantém o centro, entra mais em cafés, encurta Begijnhof/Minnewater e preserva o buffer final.
+          </p>
+        </div>
+      </section>
+
+      <section class="section cards" id="hoje">
+        <article class="day-card" data-day="sexta">
+          <div class="day-header">
+            <h3>Sexta • 03/04 • Bruxelas a partir das 17h</h3>
+            <button class="collapse-toggle" data-target="sexta-body">Recolher</button>
+            <div class="day-chips">
+              <span class="day-chip">🎯 centro histórico + noite forte</span>
+              <span class="day-chip">🏨 base: Condo Gardens</span>
+              <span class="day-chip">🍺 melhor noite para Delirium</span>
+            </div>
+            <div class="progress"><span id="dayBar-sexta"></span></div>
+            <div class="stat-mini"><span id="dayText-sexta">0% do dia concluído</span></div>
+          </div>
+
+          <div id="sexta-body">
+            <div class="timeline">
+              <div class="activity" data-day="sexta" data-id="a1" data-price="0" data-title="Check-in no hotel e organização inicial" data-time="17:00–17:30">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">17:00–17:30</span>
+                  <h4>Check-in no hotel, banho rápido e sair leve</h4>
+                  <div class="meta">
+                    <span>💸 €0</span><span>🧳 logística inicial</span><span>🚶 perto de Brussels North</span>
+                  </div>
+                  <p class="desc">Bloco só para resolver a base, largar mochila e sair sem peso.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jollystraat+141,+1030+Brussels">📍 Hotel</a>
+                    <a class="btn-soft" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Brussels+North+Station">🚉 Station</a>
+                    <button class="btn-blue" onclick="copyText('Jollystraat 141, 1030 Brussels')">📋 Copiar</button>
+                  </div>
+                  <div class="expense-box">
+                    <label>Gasto real (€)</label>
+                    <input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="a1" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="sexta" data-id="a2" data-price="8" data-title="Comer algo leve e barato no centro" data-time="17:30–18:15">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">17:30–18:15</span>
+                  <h4>Comida leve e barata para recuperar o dia</h4>
+                  <div class="meta">
+                    <span>💸 €6–10</span><span>🍟 estudante</span><span>⚡ comer rápido</span>
+                  </div>
+                  <p class="desc">Melhor lógica: fritas, lanche ou algo rápido que não roube tempo do centro histórico.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fritland+Rue+Henri+Maus+49+Brussels">🍟 Fritland</a>
+                    <a class="btn-soft" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Noordzee+Mer+du+Nord+Brussels">🐟 Noordzee</a>
+                  </div>
+                  <div class="expense-box">
+                    <label>Gasto real (€)</label>
+                    <input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="a2" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="sexta" data-id="a3" data-price="2" data-title="Deslocamento com folga até o centro" data-time="18:15–18:45">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">18:15–18:45</span>
+                  <h4>Deslocamento com folga até o centro histórico</h4>
+                  <div class="meta">
+                    <span>💸 €0–2.5</span><span>🚶/🚊 com margem</span><span>📌 Grand-Place</span>
+                  </div>
+                  <p class="desc">Com margem de segurança para não atrasar a parte boa do roteiro.</p>
+                  <div class="expense-box">
+                    <label>Gasto real (€)</label>
+                    <input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="a3" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="sexta" data-id="a4" data-price="0" data-title="Grand-Place e Galeries Royales" data-time="18:45–20:20">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">18:45–20:20</span>
+                  <h4>Grand-Place + Galeries Royales + atmosfera central</h4>
+                  <div class="meta">
+                    <span>💸 €0</span><span>📸 cartão-postal</span><span>✨ bloco visual</span>
+                  </div>
+                  <p class="desc">Primeira leitura real de Bruxelas, com o centro concentrado e eficiente.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Grand-Place+Brussels">🏛️ Grand-Place</a>
+                    <a class="btn-soft" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Galeries+Royales+Saint-Hubert+Brussels">🛍️ Galeries</a>
+                  </div>
+                  <div class="expense-box">
+                    <label>Gasto real (€)</label>
+                    <input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="a4" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="sexta" data-id="a5" data-price="0" data-title="Manneken Pis" data-time="20:20–20:40">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">20:20–20:40</span>
+                  <h4>Passagem estratégica no Manneken Pis</h4>
+                  <div class="meta">
+                    <span>💸 €0</span><span>⏱️ visita curta</span><span>✅ clássico</span>
+                  </div>
+                  <p class="desc">Rápido, simbólico e eficiente.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Manneken+Pis+Brussels">👦 Manneken Pis</a>
+                  </div>
+                  <div class="expense-box">
+                    <label>Gasto real (€)</label>
+                    <input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="a5" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="sexta" data-id="a6" data-price="0" data-title="Mont des Arts" data-time="20:40–21:20">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">20:40–21:20</span>
+                  <h4>Mont des Arts para vista e fotos</h4>
+                  <div class="meta">
+                    <span>💸 €0</span><span>🌆 vista bonita</span><span>📷 ótimo fechamento</span>
+                  </div>
+                  <p class="desc">Bloco leve antes da noite, ótimo para fotos e respiro.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Mont+des+Arts+Brussels">🌇 Mont des Arts</a>
+                  </div>
+                  <div class="expense-box">
+                    <label>Gasto real (€)</label>
+                    <input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="a6" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="sexta" data-id="a7" data-price="14" data-title="Delirium Village" data-time="21:20–late">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">21:20–late</span>
+                  <h4>Delirium Village com teu amigo</h4>
+                  <div class="meta">
+                    <span>💸 €10–18</span><span>🍺 ícone moderno</span><span>🌙 melhor encaixe hoje</span>
+                  </div>
+                  <p class="desc">Melhor noite para fazer Delirium: sexta, centro já feito e sábado liberado para Bruges.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Delirium+Village+Brussels">🍺 Delirium</a>
+                    <a class="btn-soft" target="_blank" href="https://www.google.com/maps/search/?api=1&query=A+La+Mort+Subite+Brussels">🏛️ alternativa</a>
+                  </div>
+                  <div class="expense-box">
+                    <label>Gasto real (€)</label>
+                    <input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="a7" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="day-summary">
+              <div class="mini-card"><strong>Faixa esperada</strong><p><span class="price">€16–30</span></p></div>
+              <div class="mini-card"><strong>Plano B chuva</strong><p>Encurtar Mont des Arts e alongar Galeries + bar/café no centro.</p></div>
+              <div class="mini-card"><strong>Objetivo</strong><p>Bruxelas forte hoje para Bruges render amanhã.</p></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section cards" id="bruges">
+        <article class="day-card" data-day="sabado">
+          <div class="day-header">
+            <h3>Sábado • 04/04 • Bruges no formato ideal</h3>
+            <button class="collapse-toggle" data-target="sabado-body">Recolher</button>
+            <div class="day-chips">
+              <span class="day-chip">🚆 cedo, mas sem sofrimento</span>
+              <span class="day-chip">🏰 centro medieval + canais</span>
+              <span class="day-chip">🌃 volta útil para Bruxelas</span>
+            </div>
+            <div class="progress"><span id="dayBar-sabado"></span></div>
+            <div class="stat-mini"><span id="dayText-sabado">0% do dia concluído</span></div>
+          </div>
+
+          <div id="sabado-body">
+            <div class="timeline">
+              <div class="activity" data-day="sabado" data-id="b1" data-price="13" data-title="Saída para Bruges" data-time="08:15–10:00">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">08:15–10:00</span>
+                  <h4>Saída de Brussels North e chegada a Bruges</h4>
+                  <div class="meta">
+                    <span>💸 €10–16</span><span>🚆 trem</span><span>⏳ com folga</span>
+                  </div>
+                  <p class="desc">Janela mais estratégica para render muito em Bruges sem virar sofrimento.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Brugge+Station">🚉 Bruges Station</a>
+                  </div>
+                  <div class="expense-box"><label>Gasto real (€)</label><input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="b1" /></div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="sabado" data-id="b2" data-price="0" data-title="Centro medieval de Bruges" data-time="10:00–13:00">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">10:00–13:00</span>
+                  <h4>Markt + Belfry por fora + Burg + ruas centrais</h4>
+                  <div class="meta">
+                    <span>💸 €0</span><span>🏰 miolo imperdível</span><span>📸 alta densidade</span>
+                  </div>
+                  <p class="desc">Coração medieval de Bruges com rota enxuta e muito eficiente.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Markt+Bruges">🏛️ Markt</a>
+                    <a class="btn-soft" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Burg+Square+Bruges">📍 Burg</a>
+                  </div>
+                  <div class="expense-box"><label>Gasto real (€)</label><input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="b2" /></div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="sabado" data-id="b3" data-price="9" data-title="Almoço barato em Bruges" data-time="13:00–14:00">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">13:00–14:00</span>
+                  <h4>Almoço barato de estudante</h4>
+                  <div class="meta">
+                    <span>💸 €7–12</span><span>🍟 frituur</span><span>⚖️ econômico</span>
+                  </div>
+                  <p class="desc">Não cair em restaurante turístico. Comida simples rende mais na viagem.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=FritBar+Bruges">🍟 FritBar</a>
+                  </div>
+                  <div class="expense-box"><label>Gasto real (€)</label><input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="b3" /></div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="sabado" data-id="b4" data-price="0" data-title="Rozenhoedkaai, Begijnhof e Minnewater" data-time="14:00–16:30">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">14:00–16:30</span>
+                  <h4>Rozenhoedkaai + Begijnhof + Minnewater + canais</h4>
+                  <div class="meta">
+                    <span>💸 €0</span><span>💛 parte mais bonita</span><span>🚶 caminhada perfeita</span>
+                  </div>
+                  <p class="desc">Bloco visual mais forte de Bruges além da praça principal.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Rozenhoedkaai+Bruges">🌉 Rozenhoedkaai</a>
+                    <a class="btn-soft" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Minnewater+Bruges">💙 Minnewater</a>
+                  </div>
+                  <div class="expense-box"><label>Gasto real (€)</label><input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="b4" /></div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="sabado" data-id="b5" data-price="6" data-title="Buffer final em Bruges" data-time="16:30–17:30">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">16:30–17:30</span>
+                  <h4>Buffer inteligente: café, waffle ou pausa final</h4>
+                  <div class="meta">
+                    <span>💸 €4–8</span><span>☕ descanso</span><span>🛡️ evita correria</span>
+                  </div>
+                  <p class="desc">Tempo para descansar, comer algo e fechar a cidade no ritmo certo.</p>
+                  <div class="expense-box"><label>Gasto real (€)</label><input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="b5" /></div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="sabado" data-id="b6" data-price="13" data-title="Volta para Bruxelas" data-time="17:30–18:45">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">17:30–18:45</span>
+                  <h4>Volta para Bruxelas no melhor horário</h4>
+                  <div class="meta">
+                    <span>💸 €10–16</span><span>🚆 retorno</span><span>🌆 sobra noite</span>
+                  </div>
+                  <p class="desc">Equilíbrio ideal entre render Bruges e ainda ter noite útil em Bruxelas.</p>
+                  <div class="expense-box"><label>Gasto real (€)</label><input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="b6" /></div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="sabado" data-id="b7" data-price="15" data-title="Noite relax em Bruxelas" data-time="20:00–late">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">20:00–late</span>
+                  <h4>Jantar e cerveja baratos em Bruxelas</h4>
+                  <div class="meta">
+                    <span>💸 €12–18</span><span>🍺 pós-Bruges</span><span>😌 noite controlada</span>
+                  </div>
+                  <p class="desc">Melhor fazer uma noite mais leve, barata e boa do que repetir um rolê pesado.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=A+La+Mort+Subite+Brussels">🏛️ Mort Subite</a>
+                  </div>
+                  <div class="expense-box"><label>Gasto real (€)</label><input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="b7" /></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="day-summary">
+              <div class="mini-card"><strong>Faixa esperada</strong><p><span class="price">€43–67</span></p></div>
+              <div class="mini-card"><strong>Plano B chuva</strong><p>Manter centro, reduzir canais longos e aumentar café/pausas cobertas.</p></div>
+              <div class="mini-card"><strong>Objetivo</strong><p>Bruges intensa, mas sem maratona.</p></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section cards" id="domingo">
+        <article class="day-card" data-day="domingo">
+          <div class="day-header">
+            <h3>Domingo • 05/04 • Bruxelas até o ônibus das 18h</h3>
+            <button class="collapse-toggle" data-target="domingo-body">Recolher</button>
+            <div class="day-chips">
+              <span class="day-chip">🧳 check-out + malas</span>
+              <span class="day-chip">🧠 domingo leve</span>
+              <span class="day-chip">🚌 margem alta</span>
+            </div>
+            <div class="progress"><span id="dayBar-domingo"></span></div>
+            <div class="stat-mini"><span id="dayText-domingo">0% do dia concluído</span></div>
+          </div>
+
+          <div id="domingo-body">
+            <div class="timeline">
+              <div class="activity" data-day="domingo" data-id="c1" data-price="4" data-title="Check-out e malas" data-time="08:30–09:30">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">08:30–09:30</span>
+                  <h4>Café da manhã, check-out e organizar malas</h4>
+                  <div class="meta">
+                    <span>💸 €0–6</span><span>🧳 obrigatório</span><span>🔐 locker se preciso</span>
+                  </div>
+                  <p class="desc">Resolver a base cedo faz o domingo render muito melhor.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Brussels+North+Station+lockers">🔐 Lockers</a>
+                  </div>
+                  <div class="expense-box"><label>Gasto real (€)</label><input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="c1" /></div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="domingo" data-id="c2" data-price="0" data-title="Marolles e Jeu de Balle" data-time="09:30–11:00">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">09:30–11:00</span>
+                  <h4>Marolles + Place du Jeu de Balle</h4>
+                  <div class="meta">
+                    <span>💸 €0</span><span>🛍️ local</span><span>🌞 ótima manhã</span>
+                  </div>
+                  <p class="desc">Parte mais viva e local de Bruxelas para fechar a viagem com personalidade.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Place+du+Jeu+de+Balle+Brussels">🧺 Jeu de Balle</a>
+                  </div>
+                  <div class="expense-box"><label>Gasto real (€)</label><input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="c2" /></div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="domingo" data-id="c3" data-price="0" data-title="Sablon" data-time="11:00–12:30">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">11:00–12:30</span>
+                  <h4>Sablon e caminhada elegante final</h4>
+                  <div class="meta">
+                    <span>💸 €0</span><span>✨ charmosa</span><span>🚶 leve</span>
+                  </div>
+                  <p class="desc">Bom para fotos, calma e ritmo final da viagem.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Grand+Sablon+Brussels">⛲ Sablon</a>
+                  </div>
+                  <div class="expense-box"><label>Gasto real (€)</label><input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="c3" /></div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="domingo" data-id="c4" data-price="10" data-title="Almoço simples e barato" data-time="12:30–14:00">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">12:30–14:00</span>
+                  <h4>Almoço simples e barato antes do bloco final</h4>
+                  <div class="meta">
+                    <span>💸 €8–12</span><span>🍽️ sem perder tempo</span><span>⚖️ controlado</span>
+                  </div>
+                  <p class="desc">Melhor repetir algo seguro do que inventar almoço demorado.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fritland+Rue+Henri+Maus+49+Brussels">🍟 Fritland</a>
+                  </div>
+                  <div class="expense-box"><label>Gasto real (€)</label><input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="c4" /></div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="domingo" data-id="c5" data-price="0" data-title="Grand-Place final ou museu" data-time="14:00–15:30">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">14:00–15:30</span>
+                  <h4>Grand-Place final ou museu gratuito</h4>
+                  <div class="meta">
+                    <span>💸 €0</span><span>🏛️ plano A/B</span><span>🌦️ útil se chover</span>
+                  </div>
+                  <p class="desc">Se o tempo abrir, centro. Se não, entra no plano mais coberto.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Grand-Place+Brussels">🏛️ Grand-Place</a>
+                    <a class="btn-soft" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Musee+de+la+Ville+de+Bruxelles">🖼️ Museu</a>
+                  </div>
+                  <div class="expense-box"><label>Gasto real (€)</label><input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="c5" /></div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="domingo" data-id="c6" data-price="6" data-title="Último waffle ou café" data-time="15:30–16:30">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">15:30–16:30</span>
+                  <h4>Último waffle, café ou fotos finais</h4>
+                  <div class="meta">
+                    <span>💸 €4–8</span><span>🧇 fechamento agradável</span><span>📷 sem correria</span>
+                  </div>
+                  <p class="desc">Bloco emocional do roteiro: últimas fotos, último lanche e despedida.</p>
+                  <div class="expense-box"><label>Gasto real (€)</label><input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="c6" /></div>
+                </div>
+              </div>
+
+              <div class="activity" data-day="domingo" data-id="c7" data-price="3" data-title="Buscar malas e ir ao ônibus" data-time="16:30–17:40">
+                <input class="check" type="checkbox" />
+                <div>
+                  <span class="time">16:30–17:40</span>
+                  <h4>Buscar malas e chegar cedo ao ônibus</h4>
+                  <div class="meta">
+                    <span>💸 €0–3</span><span>🚌 margem alta</span><span>✅ final seguro</span>
+                  </div>
+                  <p class="desc">Chegar com folga real no terminal, sem brincar com o horário final.</p>
+                  <div class="activity-actions">
+                    <a class="btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Brussels+North+Station">🚉 Station</a>
+                  </div>
+                  <div class="expense-box"><label>Gasto real (€)</label><input class="expense-input" type="number" step="0.01" min="0" placeholder="0.00" data-expense-id="c7" /></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="day-summary">
+              <div class="mini-card"><strong>Faixa esperada</strong><p><span class="price">€12–29</span></p></div>
+              <div class="mini-card"><strong>Plano B chuva</strong><p>Museu + Galeries + café, reduzindo longas caminhadas.</p></div>
+              <div class="mini-card"><strong>Objetivo</strong><p>Fechar bonito e sem pressa antes do ônibus.</p></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="transporte">
+        <div class="section-header">
+          <div>
+            <h2>Transporte</h2>
+            <p class="subtitle">Resumo prático para não se perder na logística.</p>
+          </div>
+        </div>
+        <div class="transport-grid">
+          <div class="transport-card">
+            <h4>🏨 Hotel ↔ Brussels North</h4>
+            <p>Esse eixo é tua espinha dorsal. Dá para resolver bem a pé ou com apoio de tram/bus quando cansar.</p>
+            <div class="toolbar"><a class="btn btn-map" target="_blank" href="https://www.google.com/maps/dir/Jollystraat+141,+1030+Brussels/Brussels+North+Station">Trajeto</a></div>
+          </div>
+          <div class="transport-card">
+            <h4>🚆 Brussels North → Bruges</h4>
+            <p>Janela ideal: sair entre 08:15 e 08:45. Chega cedo o suficiente para render muito, sem exagero.</p>
+          </div>
+          <div class="transport-card">
+            <h4>🚌 Domingo → ônibus para Paris</h4>
+            <p>Trabalha para já estar tranquilo no terminal às 17:40. Isso é a margem inteligente.</p>
+          </div>
+          <div class="transport-card">
+            <h4>🚇 Centro de Bruxelas</h4>
+            <p>O centro rende demais a pé. Usa transporte só como apoio, não como protagonista do roteiro.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="comida">
+        <div class="section-header">
+          <div>
+            <h2>Comida barata e típica</h2>
+            <p class="subtitle">Estudante mode: tempo eficiente, orçamento controlado e experiência local.</p>
+          </div>
+        </div>
+        <div class="food-grid">
+          <div class="food-card">
+            <h4>Fritland</h4>
+            <p><strong>Faixa:</strong> <span class="price">€6–10</span>. Melhor para almoço/janta rápida no centro.</p>
+            <div class="toolbar"><a class="btn btn-map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fritland+Rue+Henri+Maus+49+Brussels">Abrir</a></div>
+          </div>
+          <div class="food-card">
+            <h4>Noordzee / Mer du Nord</h4>
+            <p><strong>Faixa:</strong> <span class="price">€8–14</span>. Lanche mais interessante sem virar refeição pesada.</p>
+          </div>
+          <div class="food-card">
+            <h4>Waffle simples</h4>
+            <p><strong>Faixa:</strong> <span class="price">€3–6</span>. Melhor com poucas coberturas para não inflacionar.</p>
+          </div>
+          <div class="food-card">
+            <h4>Bruges econômico</h4>
+            <p><strong>Faixa:</strong> <span class="price">€7–12</span>. Frituur, bakery ou sanduíche é o jogo certo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h2>Ferramentas rápidas</h2>
+            <p class="subtitle">Ações úteis para usar durante a viagem.</p>
+          </div>
+        </div>
+        <div class="tool-grid">
+          <div class="tool-card">
+            <h4>📤 Exportar resumo</h4>
+            <p>Gera um resumo em texto com progresso, gastos e notas para copiar ou salvar.</p>
+            <div class="toolbar"><button class="btn btn-purple" onclick="exportSummary()">Exportar resumo</button></div>
+          </div>
+          <div class="tool-card">
+            <h4>🌙 Tema</h4>
+            <p>Alterna entre modo claro e escuro para ficar mais confortável no celular.</p>
+            <div class="toolbar"><button class="btn btn-ghost" onclick="toggleTheme()">Alternar tema</button></div>
+          </div>
+          <div class="tool-card">
+            <h4>📋 Copiar notas</h4>
+            <p>Copia rapidamente teu bloco de notas da viagem.</p>
+            <div class="toolbar"><button class="btn btn-blue" onclick="copyNotes()">Copiar notas</button></div>
+          </div>
+          <div class="tool-card">
+            <h4>🧹 Resetar tudo</h4>
+            <p>Apaga checklist, notas, gastos e preferências da página.</p>
+            <div class="toolbar"><button class="btn btn-danger" onclick="resetAll()">Resetar</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="notas">
+        <div class="section-header">
+          <div>
+            <h2>Minhas notas rápidas</h2>
+            <p class="subtitle">Usa como mini diário, controle de gastos ou ajustes do plano.</p>
+          </div>
+        </div>
+        <textarea class="notes" id="notes" placeholder="Ex.: trem saiu às 08:27, Delirium foi mais caro, tempo fechou e trocamos Mont des Arts por café..."></textarea>
+        <div class="toolbar">
+          <button class="btn btn-primary" onclick="copyNotes()">Copiar notas</button>
+          <button class="btn btn-dark" onclick="clearNotes()">Limpar notas</button>
+        </div>
+      </section>
+
+      <div class="sticky-status">
+        <div class="sticky-inner">
+          <div>
+            <div class="sticky-title" id="stickyTitle">0% concluído • €0.00 gastos reais</div>
+            <div class="sticky-sub" id="stickySub">Checklist, tema, notas e gastos ficam salvos neste navegador</div>
+          </div>
+          <div class="toolbar" style="margin-top:0">
+            <a class="btn btn-primary" href="#hoje">Hoje</a>
+            <a class="btn btn-primary" href="#bruges">Bruges</a>
+            <a class="btn btn-primary" href="#domingo">Domingo</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-note">
+        GitHub Pages ready. Checklist, notas, tema, gastos e estado dos cards são salvos localmente no navegador.
+      </p>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <a href="#topo" class="nav-link">🏠<span>Início</span></a>
+      <a href="#hoje" class="nav-link">🌆<span>Sexta</span></a>
+      <a href="#bruges" class="nav-link">🏰<span>Bruges</span></a>
+      <a href="#domingo" class="nav-link">🚌<span>Domingo</span></a>
+      <a href="#transporte" class="nav-link">🚆<span>Transporte</span></a>
+      <a href="#notas" class="nav-link">📝<span>Notas</span></a>
+    </div>
+  </nav>
+
+  <script>
+    const CHECK_KEY = 'bruxelas_v3_checks';
+    const NOTES_KEY = 'bruxelas_v3_notes';
+    const EXPENSE_KEY = 'bruxelas_v3_expenses';
+    const THEME_KEY = 'bruxelas_v3_theme';
+    const COLLAPSE_KEY = 'bruxelas_v3_collapses';
+
+    const activities = Array.from(document.querySelectorAll('.activity'));
+    const checks = Array.from(document.querySelectorAll('.activity .check'));
+    const expenseInputs = Array.from(document.querySelectorAll('.expense-input'));
+    const notesEl = document.getElementById('notes');
+    const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+    const collapseButtons = Array.from(document.querySelectorAll('.collapse-toggle'));
+
+    function getJSON(key, fallback = {}) {
+      try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }
+      catch { return fallback; }
+    }
+
+    function setJSON(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function loadAll() {
+      const checkState = getJSON(CHECK_KEY);
+      const expenseState = getJSON(EXPENSE_KEY);
+      const collapseState = getJSON(COLLAPSE_KEY);
+      const theme = localStorage.getItem(THEME_KEY) || 'light';
+
+      document.documentElement.setAttribute('data-theme', theme);
+
+      activities.forEach(activity => {
+        const id = activity.dataset.id;
+        const checkbox = activity.querySelector('.check');
+        checkbox.checked = !!checkState[id];
+        activity.classList.toggle('done', checkbox.checked);
+      });
+
+      expenseInputs.forEach(input => {
+        const id = input.dataset.expenseId;
+        input.value = expenseState[id] ?? '';
+      });
+
+      notesEl.value = localStorage.getItem(NOTES_KEY) || '';
+
+      collapseButtons.forEach(btn => {
+        const targetId = btn.dataset.target;
+        const target = document.getElementById(targetId);
+        const collapsed = !!collapseState[targetId];
+        target.classList.toggle('hidden-block', collapsed);
+        btn.textContent = collapsed ? 'Expandir' : 'Recolher';
+      });
+
+      updateAll();
+    }
+
+    function saveChecks() {
+      const state = {};
+      activities.forEach(activity => {
+        const id = activity.dataset.id;
+        state[id] = activity.querySelector('.check').checked;
+      });
+      setJSON(CHECK_KEY, state);
+      updateAll();
+    }
+
+    function saveExpenses() {
+      const state = {};
+      expenseInputs.forEach(input => {
+        const id = input.dataset.expenseId;
+        const value = input.value.trim();
+        if (value !== '') state[id] = parseFloat(value);
+      });
+      setJSON(EXPENSE_KEY, state);
+      updateAll();
+    }
+
+    function updateAll() {
+      const total = activities.length;
+      const done = activities.filter(a => a.querySelector('.check').checked).length;
+      const percent = total ? Math.round((done / total) * 100) : 0;
+
+      const estimatedTotal = activities.reduce((sum, a) => sum + Number(a.dataset.price || 0), 0);
+      const expenseState = getJSON(EXPENSE_KEY);
+      const actualTotal = Object.values(expenseState).reduce((sum, v) => sum + Number(v || 0), 0);
+
+      document.getElementById('totalCount').textContent = total;
+      document.getElementById('doneCount').textContent = done;
+      document.getElementById('overallPercent').textContent = percent + '%';
+      document.getElementById('overallBar').style.width = percent + '%';
+      document.getElementById('estimatedTotal').textContent = estimatedTotal.toFixed(0);
+      document.getElementById('actualTotal').textContent = actualTotal.toFixed(2);
+
+      const diff = actualTotal - estimatedTotal;
+      const sign = diff > 0 ? '+' : '';
+      document.getElementById('budgetDiff').textContent = `€${sign}${diff.toFixed(2)}`;
+
+      const diffTextEl = document.getElementById('budgetDiffText');
+      if (actualTotal === 0) diffTextEl.textContent = 'Ainda sem gastos reais lançados';
+      else if (diff > 0) diffTextEl.textContent = 'Acima do previsto até agora';
+      else if (diff < 0) diffTextEl.textContent = 'Abaixo do previsto até agora';
+      else diffTextEl.textContent = 'Exatamente no previsto';
+
+      updateDayProgress('sexta');
+      updateDayProgress('sabado');
+      updateDayProgress('domingo');
+      updateNextActivity();
+      updateSticky(percent, actualTotal);
+    }
+
+    function updateDayProgress(day) {
+      const dayActivities = activities.filter(a => a.dataset.day === day);
+      const done = dayActivities.filter(a => a.querySelector('.check').checked).length;
+      const percent = dayActivities.length ? Math.round((done / dayActivities.length) * 100) : 0;
+      const bar = document.getElementById(`dayBar-${day}`);
+      const text = document.getElementById(`dayText-${day}`);
+      if (bar) bar.style.width = percent + '%';
+      if (text) text.textContent = `${percent}% do dia concluído • ${done}/${dayActivities.length} atividades`;
+    }
+
+    function updateNextActivity() {
+      const next = activities.find(a => !a.querySelector('.check').checked);
+      const card = document.getElementById('nextActivityCard');
+      if (!next) {
+        card.innerHTML = `<h3>🎉 Tudo concluído</h3><p>Tu marcou todas as atividades. Agora é só aproveitar ou exportar o resumo final.</p>`;
+        return;
+      }
+      card.innerHTML = `
+        <h3>${emojiForDay(next.dataset.day)} ${next.dataset.time} • ${next.dataset.title}</h3>
+        <p>${next.querySelector('.desc')?.textContent || ''}</p>
+      `;
+    }
+
+    function emojiForDay(day) {
+      if (day === 'sexta') return '🌆';
+      if (day === 'sabado') return '🏰';
+      if (day === 'domingo') return '🚌';
+      return '📍';
+    }
+
+    function updateSticky(percent, actualTotal) {
+      document.getElementById('stickyTitle').textContent = `${percent}% concluído • €${actualTotal.toFixed(2)} gastos reais`;
+    }
+
+    function resetAll() {
+      if (!confirm('Quer resetar checklist, notas, gastos, tema e cards recolhidos?')) return;
+      [CHECK_KEY, NOTES_KEY, EXPENSE_KEY, THEME_KEY, COLLAPSE_KEY].forEach(k => localStorage.removeItem(k));
+      document.documentElement.setAttribute('data-theme', 'light');
+      checks.forEach(c => c.checked = false);
+      expenseInputs.forEach(i => i.value = '');
+      notesEl.value = '';
+      collapseButtons.forEach(btn => {
+        const target = document.getElementById(btn.dataset.target);
+        target.classList.remove('hidden-block');
+        btn.textContent = 'Recolher';
+      });
+      updateAll();
+      applyFilter('all');
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text)
+        .then(() => alert('Copiado: ' + text))
+        .catch(() => alert('Não foi possível copiar automaticamente.'));
+    }
+
+    function copyNotes() {
+      const text = notesEl.value.trim();
+      if (!text) return alert('As notas estão vazias.');
+      navigator.clipboard.writeText(text)
+        .then(() => alert('Notas copiadas.'))
+        .catch(() => alert('Não foi possível copiar automaticamente.'));
+    }
+
+    function clearNotes() {
+      if (!confirm('Limpar as notas?')) return;
+      notesEl.value = '';
+      localStorage.setItem(NOTES_KEY, '');
+    }
+
+    function exportSummary() {
+      const total = activities.length;
+      const done = activities.filter(a => a.querySelector('.check').checked).length;
+      const percent = total ? Math.round((done / total) * 100) : 0;
+      const estimated = activities.reduce((sum, a) => sum + Number(a.dataset.price || 0), 0);
+      const expenses = getJSON(EXPENSE_KEY);
+      const actual = Object.values(expenses).reduce((sum, v) => sum + Number(v || 0), 0);
+
+      const doneList = activities
+        .filter(a => a.querySelector('.check').checked)
+        .map(a => `- ${a.dataset.time} | ${a.dataset.title}`)
+        .join('\n') || '- Nenhuma atividade concluída ainda';
+
+      const notes = notesEl.value.trim() || 'Sem notas registradas';
+
+      const summary = 
+`ROTEIRO BRUXELAS + BRUGES — RESUMO
+
+Progresso: ${percent}% (${done}/${total})
+Orçamento previsto: €${estimated.toFixed(2)}
+Gasto real: €${actual.toFixed(2)}
+Diferença: €${(actual - estimated).toFixed(2)}
+
+ATIVIDADES CONCLUÍDAS
+${doneList}
+
+NOTAS
+${notes}
+`;
+
+      navigator.clipboard.writeText(summary)
+        .then(() => alert('Resumo copiado para a área de transferência.'))
+        .catch(() => alert(summary));
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(THEME_KEY, next);
+    }
+
+    function applyFilter(filter) {
+      filterButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === filter));
+      activities.forEach(activity => {
+        const day = activity.dataset.day;
+        const done = activity.querySelector('.check').checked;
+        let show = true;
+
+        if (filter === 'sexta') show = day === 'sexta';
+        else if (filter === 'sabado') show = day === 'sabado';
+        else if (filter === 'domingo') show = day === 'domingo';
+        else if (filter === 'nao-feito') show = !done;
+
+        activity.classList.toggle('hidden', !show);
+      });
+    }
+
+    function toggleCollapse(targetId, btn) {
+      const target = document.getElementById(targetId);
+      const state = getJSON(COLLAPSE_KEY);
+      const nowCollapsed = !target.classList.contains('hidden-block');
+      target.classList.toggle('hidden-block', nowCollapsed);
+      state[targetId] = nowCollapsed;
+      setJSON(COLLAPSE_KEY, state);
+      btn.textContent = nowCollapsed ? 'Expandir' : 'Recolher';
+    }
+
+    function updateCountdown() {
+      const target = new Date('2026-04-04T08:15:00');
+      const now = new Date();
+      const diff = target - now;
+
+      const text = document.getElementById('countText');
+      const d = document.getElementById('daysBox');
+      const h = document.getElementById('hoursBox');
+      const m = document.getElementById('minutesBox');
+      const s = document.getElementById('secondsBox');
+
+      if (diff <= 0) {
+        text.textContent = 'Esse horário já passou. Agora é seguir o plano do dia em tempo real.';
+        d.textContent = h.textContent = m.textContent = s.textContent = '0';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      d.textContent = days;
+      h.textContent = hours;
+      m.textContent = minutes;
+      s.textContent = seconds;
+      text.textContent = 'Contagem até a saída ideal para Bruges.';
+    }
+
+    checks.forEach(check => {
+      check.addEventListener('change', (e) => {
+        e.target.closest('.activity').classList.toggle('done', e.target.checked);
+        saveChecks();
+        applyFilter(document.querySelector('.filter-btn.active')?.dataset.filter || 'all');
+      });
+    });
+
+    expenseInputs.forEach(input => input.addEventListener('input', saveExpenses));
+    notesEl.addEventListener('input', () => localStorage.setItem(NOTES_KEY, notesEl.value));
+
+    filterButtons.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+
+    collapseButtons.forEach(btn => {
+      btn.addEventListener('click', () => toggleCollapse(btn.dataset.target, btn));
+    });
+
+    loadAll();
+    applyFilter('all');
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
